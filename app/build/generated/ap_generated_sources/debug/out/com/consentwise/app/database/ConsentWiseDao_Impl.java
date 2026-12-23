@@ -36,7 +36,17 @@ public final class ConsentWiseDao_Impl extends ConsentWiseDao {
 
   private final EntityInsertionAdapter<AssessmentEntity> __insertionAdapterOfAssessmentEntity;
 
-  private final SharedSQLiteStatement __preparedStmtOfDeleteScan;
+  private final SharedSQLiteStatement __preparedStmtOfDeletePermissionsForScan;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteApplicationsForScan;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteVisibilityChecksForScan;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteEvidenceForScan;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteAssessmentsForScan;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteScanRow;
 
   public ConsentWiseDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -292,7 +302,47 @@ public final class ConsentWiseDao_Impl extends ConsentWiseDao {
         }
       }
     };
-    this.__preparedStmtOfDeleteScan = new SharedSQLiteStatement(__db) {
+    this.__preparedStmtOfDeletePermissionsForScan = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM permissions WHERE scanId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteApplicationsForScan = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM applications WHERE scanId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteVisibilityChecksForScan = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM visibility_checks WHERE scanId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteEvidenceForScan = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM evidence WHERE scanId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteAssessmentsForScan = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM assessments WHERE scanId = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteScanRow = new SharedSQLiteStatement(__db) {
       @Override
       @NonNull
       public String createQuery() {
@@ -389,8 +439,19 @@ public final class ConsentWiseDao_Impl extends ConsentWiseDao {
 
   @Override
   public void deleteScan(final String scanId) {
+    __db.beginTransaction();
+    try {
+      ConsentWiseDao_Impl.super.deleteScan(scanId);
+      __db.setTransactionSuccessful();
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void deletePermissionsForScan(final String scanId) {
     __db.assertNotSuspendingTransaction();
-    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteScan.acquire();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeletePermissionsForScan.acquire();
     int _argIndex = 1;
     if (scanId == null) {
       _stmt.bindNull(_argIndex);
@@ -406,7 +467,122 @@ public final class ConsentWiseDao_Impl extends ConsentWiseDao {
         __db.endTransaction();
       }
     } finally {
-      __preparedStmtOfDeleteScan.release(_stmt);
+      __preparedStmtOfDeletePermissionsForScan.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteApplicationsForScan(final String scanId) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteApplicationsForScan.acquire();
+    int _argIndex = 1;
+    if (scanId == null) {
+      _stmt.bindNull(_argIndex);
+    } else {
+      _stmt.bindString(_argIndex, scanId);
+    }
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteApplicationsForScan.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteVisibilityChecksForScan(final String scanId) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteVisibilityChecksForScan.acquire();
+    int _argIndex = 1;
+    if (scanId == null) {
+      _stmt.bindNull(_argIndex);
+    } else {
+      _stmt.bindString(_argIndex, scanId);
+    }
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteVisibilityChecksForScan.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteEvidenceForScan(final String scanId) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteEvidenceForScan.acquire();
+    int _argIndex = 1;
+    if (scanId == null) {
+      _stmt.bindNull(_argIndex);
+    } else {
+      _stmt.bindString(_argIndex, scanId);
+    }
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteEvidenceForScan.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteAssessmentsForScan(final String scanId) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteAssessmentsForScan.acquire();
+    int _argIndex = 1;
+    if (scanId == null) {
+      _stmt.bindNull(_argIndex);
+    } else {
+      _stmt.bindString(_argIndex, scanId);
+    }
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteAssessmentsForScan.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteScanRow(final String scanId) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteScanRow.acquire();
+    int _argIndex = 1;
+    if (scanId == null) {
+      _stmt.bindNull(_argIndex);
+    } else {
+      _stmt.bindString(_argIndex, scanId);
+    }
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteScanRow.release(_stmt);
     }
   }
 

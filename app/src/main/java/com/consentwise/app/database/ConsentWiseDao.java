@@ -70,6 +70,31 @@ public abstract class ConsentWiseDao {
     @Query("SELECT * FROM assessments WHERE scanId = :scanId")
     public abstract List<AssessmentEntity> getAssessmentsForScan(String scanId);
 
+    @Query("DELETE FROM permissions WHERE scanId = :scanId")
+    public abstract void deletePermissionsForScan(String scanId);
+
+    @Query("DELETE FROM applications WHERE scanId = :scanId")
+    public abstract void deleteApplicationsForScan(String scanId);
+
+    @Query("DELETE FROM visibility_checks WHERE scanId = :scanId")
+    public abstract void deleteVisibilityChecksForScan(String scanId);
+
+    @Query("DELETE FROM evidence WHERE scanId = :scanId")
+    public abstract void deleteEvidenceForScan(String scanId);
+
+    @Query("DELETE FROM assessments WHERE scanId = :scanId")
+    public abstract void deleteAssessmentsForScan(String scanId);
+
+    @Transaction
+    public void deleteScan(String scanId) {
+        deletePermissionsForScan(scanId);
+        deleteApplicationsForScan(scanId);
+        deleteVisibilityChecksForScan(scanId);
+        deleteEvidenceForScan(scanId);
+        deleteAssessmentsForScan(scanId);
+        deleteScanRow(scanId);
+    }
+
     @Query("DELETE FROM scans WHERE scanId = :scanId")
-    public abstract void deleteScan(String scanId);
+    public abstract void deleteScanRow(String scanId);
 }

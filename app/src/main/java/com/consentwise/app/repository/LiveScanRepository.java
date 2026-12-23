@@ -67,7 +67,9 @@ public class LiveScanRepository implements ScanRepository {
             }
         }
 
-        String status = resolved == eligible ? "COMPLETE" : "PARTIAL";
+        String status = eligible > 0 && resolved == eligible
+                ? "COMPLETE"
+                : "PARTIAL";
 
         ScanRecord record = new ScanRecord(
                 scanId,
