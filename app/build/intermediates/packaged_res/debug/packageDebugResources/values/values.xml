@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_teal">#0F766E</color>
+    <color name="banner_demo_bg">#FEF3C7</color>
+    <color name="banner_demo_text">#92400E</color>
+    <color name="bg_surface">#F8FAFC</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="primary_blue">#1E3A8A</color>
+    <color name="primary_dark">#0F172A</color>
+    <color name="status_not_checked">#94A3B8</color>
+    <color name="status_not_visible">#64748B</color>
+    <color name="status_unknown">#D97706</color>
+    <color name="status_visible">#DC2626</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <string name="app_name">ConsentWise</string>
+    <string name="btn_compare_next_scan">Run Next Demo Snapshot</string>
+    <string name="btn_run_mock_scan">Run Synthetic Demo Scan</string>
+    <string name="demo_banner_text">SYNTHETIC DEMO DATA — Not a real device scan. Visibility pairs are fictional fixtures, not verified relationships.</string>
+    <string name="filter_all">All</string>
+    <string name="filter_incoming">Incoming</string>
+    <string name="filter_outgoing">Outgoing</string>
+    <string name="history_empty">No prior scan to compare yet. Tap "Run Next Demo Snapshot" to see VISIBLE, NOT_VISIBLE, and UNKNOWN transitions.</string>
+    <string name="legend_text">Legend: Red=VISIBLE  |  Amber=UNKNOWN  |  Slate=NOT_VISIBLE  |  Gray=NOT_CHECKED</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_details">Details</string>
+    <string name="nav_graph">Graph</string>
+    <string name="nav_history">History</string>
+    <style name="Theme.ConsentWise" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/accent_teal</item>
+        <item name="android:colorBackground">@color/bg_surface</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+    </style>
+</resources>

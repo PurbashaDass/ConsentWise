@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ConsentWise</string>
+    <string name="demo_banner_text">SYNTHETIC DEMO DATA — Not a real device scan. Visibility pairs are fictional fixtures, not verified relationships.</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_details">Details</string>
+    <string name="nav_graph">Graph</string>
+    <string name="nav_history">History</string>
+    <string name="btn_run_mock_scan">Run Synthetic Demo Scan</string>
+    <string name="btn_compare_next_scan">Run Next Demo Snapshot</string>
+    <string name="filter_all">All</string>
+    <string name="filter_outgoing">Outgoing</string>
+    <string name="filter_incoming">Incoming</string>
+    <string name="legend_text">Legend: Red=VISIBLE  |  Amber=UNKNOWN  |  Slate=NOT_VISIBLE  |  Gray=NOT_CHECKED</string>
+    <string name="history_empty">No prior scan to compare yet. Tap "Run Next Demo Snapshot" to see VISIBLE, NOT_VISIBLE, and UNKNOWN transitions.</string>
+</resources>
