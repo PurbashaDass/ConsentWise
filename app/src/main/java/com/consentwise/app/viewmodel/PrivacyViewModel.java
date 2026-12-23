@@ -53,6 +53,9 @@ public class PrivacyViewModel extends AndroidViewModel {
     public LiveData<List<HistoryComparator.HistoryChange>> getHistoryChanges() { return historyChanges; }
 
     public void runDemoScan() {
+        if (uiState.getValue() == UiState.PENDING) {
+            return;
+        }
         uiState.postValue(UiState.PENDING);
 
         final boolean useAlt = nextSnapshotAlternate;
