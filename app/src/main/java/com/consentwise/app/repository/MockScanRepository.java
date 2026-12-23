@@ -52,6 +52,13 @@ public class MockScanRepository implements ScanRepository, AppRepository {
     public ScanResult runDemoOrLiveScan(boolean useAlternateSnapshot) {
         // Every run gets a distinct ID so Room history is not overwritten.
         String scanId = "demo-" + UUID.randomUUID();
+        if ("none".equals(lastScanId)) {
+            List<ScanEntity> savedScans = dao.getAllScans();
+
+            if (!savedScans.isEmpty()) {
+                lastScanId = savedScans.get(0).scanId;
+            }
+        }
         long now = System.currentTimeMillis();
         int api = Build.VERSION.SDK_INT;
 
