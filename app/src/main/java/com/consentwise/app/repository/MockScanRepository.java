@@ -365,26 +365,41 @@ public class MockScanRepository implements ScanRepository, AppRepository {
 
     @Override
     public List<AppInfo> getAppsForScan(String scanId) {
-        for (ScanResult sr : inMemoryScans) {
-            if (sr.getScanRecord().getId().equals(scanId)) {
-                return sr.getApps();
-            }
+        List<AppInfo> apps = new ArrayList<>();
+
+        for (ApplicationEntity a : dao.getApplicationsForScan(scanId)) {
+            apps.add(new AppInfo(
+                    a.packageName,
+                    a.label,
+                    a.versionCode,
+                    a.category,
+                    a.lastUpdateTime
+            ));
         }
-        return new ArrayList<>();
+
+        return apps;
     }
 
     @Override
-    public List<PermissionInfo> getPermissionsForApp(String scanId, String packageName) {
-        List<PermissionInfo> out = new ArrayList<>();
-        for (ScanResult sr : inMemoryScans) {
-            if (sr.getScanRecord().getId().equals(scanId)) {
-                for (PermissionInfo p : sr.getPermissions()) {
-                    if (p.getPackageName().equals(packageName)) {
-                        out.add(p);
-                    }
-                }
-            }
+    public List<PermissionInfo> getPermissionsForApp(
+            String scanId, String packageName) {
+
+        List<PermissionInfo> permissions = new ArrayList<>();
+
+        for (PermissionEntity p :
+                dao.getPermissionsForApp(scanId, packageName)) {
+
+            permissions.add(new PermissionInfo(
+                    p.packageName,
+                    p.permissionName,
+                    p.requested,
+                    p.grantStatus,
+                    p.necessityLabel
+            ));
         }
-        return out;
+
+        return permissions;
     }
+
+
 }

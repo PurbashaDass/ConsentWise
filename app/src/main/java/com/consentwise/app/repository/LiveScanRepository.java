@@ -61,7 +61,8 @@ public class LiveScanRepository implements ScanRepository {
         int eligible = observations.size();
 
         for (VisibilityObservation observation : observations) {
-            if (observation.getStatus() != VisibilityStatus.UNKNOWN) {
+            if (observation.getStatus() == VisibilityStatus.VISIBLE
+                    || observation.getStatus() == VisibilityStatus.NOT_VISIBLE) {
                 resolved++;
             }
         }

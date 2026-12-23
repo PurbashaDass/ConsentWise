@@ -54,28 +54,44 @@ public class PrivacyViewModel extends AndroidViewModel {
 
     public void runDemoScan() {
         uiState.postValue(UiState.PENDING);
+
         final boolean useAlt = nextSnapshotAlternate;
         nextSnapshotAlternate = !nextSnapshotAlternate;
 
         AppDatabase.DATABASE_EXECUTOR.execute(() -> {
             try {
                 ScanResult prev = currentScan.getValue();
+
+                // Restore the latest saved scan if this is a fresh app session.
+                if (prev == null) {
+                    List<ScanResult> savedScans = repository.getSavedScans();
+
+                    if (!savedScans.isEmpty()) {
+                        prev = savedScans.get(0);
+                    }
+                }
+
                 ScanResult result = repository.runDemoOrLiveScan(useAlt);
 
                 if (prev != null) {
                     previousScan.postValue(prev);
-                    historyChanges.postValue(HistoryComparator.compare(prev, result));
+                    historyChanges.postValue(
+                            HistoryComparator.compare(prev, result)
+                    );
                 } else {
                     historyChanges.postValue(Collections.emptyList());
                 }
 
                 currentScan.postValue(result);
 
-                if (selectedPackage.getValue() == null && !result.getApps().isEmpty()) {
+                if (selectedPackage.getValue() == null
+                        && !result.getApps().isEmpty()) {
                     AppInfo first = result.getApps().get(0);
                     selectedPackage.postValue(first.getPackageName());
                 }
+
                 uiState.postValue(UiState.READY);
+
             } catch (Exception e) {
                 errorMessage.postValue("Scan failed: " + e.getMessage());
                 uiState.postValue(UiState.ERROR);
