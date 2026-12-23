@@ -44,12 +44,16 @@ public class PermissionListAdapter extends RecyclerView.Adapter<PermissionListAd
         holder.status.setText(p.getGrantStatus());
         holder.necessity.setText("Review: " + p.getNecessityLabel());
 
-        int colorRes = "GRANTED".equals(p.getGrantStatus())
-                ? R.color.status_visible
-                : "DENIED".equals(p.getGrantStatus())
-                ? R.color.status_not_visible
-                : R.color.status_unknown;
-        holder.status.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), colorRes));
+        String grantStatus = p.getGrantStatus();
+
+        int colorRes;
+        if ("GRANTED".equalsIgnoreCase(grantStatus)) {
+            colorRes = R.color.status_visible;
+        } else if ("DENIED".equalsIgnoreCase(grantStatus)) {
+            colorRes = R.color.status_not_visible;
+        } else {
+            colorRes = R.color.status_unknown;
+        }
     }
 
     @Override
